@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package image_analysis;
+
+service ImageAnalysis {
+  // 이미지를 보내면 블러 처리할 영역 리스트를 반환
+  rpc ProcessFrame (FrameRequest) returns (RegionResponse) {}
+}
+
+message FrameRequest {
+  bytes image_data = 1;       // 인코딩된 이미지 바이트
+  string settings_json = 2;   // 사용자가 선택한 값 
+}
+
+message RegionResponse {
+  repeated Region regions = 1; // 블러 할 영역
+}
+
+message Region {
+  int32 x = 1;
+  int32 y = 2;
+  int32 w = 3;
+  int32 h = 4;
+  string type = 5; // "face" or "text"
+}
